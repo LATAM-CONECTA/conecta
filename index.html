@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LATAM Conecta — Plataforma Digital Centrada en el Usuario (HCI)</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       PRINCIPIO HCI: ARQUITECTURA DE INFORMACIÓN Y NAVEGACIÓN ENFOCADA
+       Barra superior persistente que permite alternar entre los 3 perfiles
+       prioritarios identificados en la investigación de LATAM Airlines, además
+       de consultar el informe de hallazgos UX/HCI sin perder el contexto.
+       ========================================================================= -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">LC</div>
+        <div>
+          <span class="brand-title">LATAM <strong>Conecta</strong></span>
+          <span class="brand-subtitle">Experiencia Digital de Viaje</span>
+        </div>
+      </div>
+
+      <nav class="segment-nav" aria-label="Selector de perfil de usuario">
+        <button class="nav-btn active" data-screen="seg1" aria-pressed="true">
+          <span class="nav-step">Perfil 1</span>
+          <span class="nav-label">Frecuentes y Turistas</span>
+        </button>
+        <button class="nav-btn" data-screen="seg2" aria-pressed="false">
+          <span class="nav-step">Perfil 2</span>
+          <span class="nav-label">Profesionales y Familias</span>
+        </button>
+        <button class="nav-btn" data-screen="seg3" aria-pressed="false">
+          <span class="nav-step">Perfil 3</span>
+          <span class="nav-label">Adultos Mayores / Acceso Simple</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btnOpenResearch" class="btn-outline-light" type="button">
+          📋 Hallazgos IHC
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container" id="mainContent">
+
+    <!-- =========================================================================
+         PANTALLA 1: SEGMENTO 1 — VIAJEROS FRECUENTES / TURISTAS Y ESTUDIANTES
+         Hallazgos atendidos:
+         - Dificultad para comprender beneficios de fidelización y uso de millas.
+         - Consulta en redes externas por dudas de requisitos/documentación.
+         - Deseo de IA personalizada manteniendo control y revisión humana.
+         ========================================================================= -->
+    <section id="screen-seg1" class="screen active" aria-labelledby="title-seg1">
+      <div class="hero-banner">
+        <div>
+          <span class="pill-tag">Antes y Durante el Viaje • Perfil Explorador y Frecuente</span>
+          <h1 id="title-seg1">Hola, Camila — Tu centro de beneficios y planificación</h1>
+          <p>Consulta tus millas LATAM Pass sin letras pequeñas y prepara tu próximo destino con guía verificada.</p>
+        </div>
+        <div class="miles-card" aria-label="Resumen de millas disponibles">
+          <span class="miles-label">Saldo disponible</span>
+          <strong class="miles-value">34,500 Millas</strong>
+          <span class="miles-tier">Categoría Gold • Equivalente a 1 tramo internacional</span>
+        </div>
+      </div>
+
+      <!-- Grid 2 columnas según boceto: Izquierda (Guía de beneficios) / Derecha (IA Personalizada) -->
+      <div class="grid-2col">
+        <!-- Columna Izquierda: Revelación Progresiva en Guía de Beneficios -->
+        <article class="card">
+          <div class="card-header">
+            <h2>1. Guía Clara de Beneficios y Millas</h2>
+            <span class="hci-chip" title="Principio HCI: Revelación Progresiva">Revelación Progresiva</span>
+          </div>
+          <p class="card-desc">Haz clic en cada beneficio para ver exactamente qué incluye y cuándo aplica, sin términos técnicos.</p>
+
+          <div class="accordion" id="benefitsAccordion">
+            <div class="acc-item open">
+              <button class="acc-trigger" type="button" aria-expanded="true">
+                <span>🎒 Equipaje adicional sin costo</span>
+                <span class="acc-icon">−</span>
+              </button>
+              <div class="acc-panel">
+                <p>Por ser categoría <strong>Gold</strong>, tienes <strong>1 maleta de 23 kg en bodega gratis</strong> en cualquier tarifa (incluso tarifa Light) y embarque en Grupo 2.</p>
+                <div class="acc-meta">Vigencia: Todo 2026 • Aplica automático al ingresar tu RUT/Pasaporte.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span>✈️ Canje rápido de millas y Upgrades</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                <p>Con tus <strong>34,500 millas</strong> puedes canjear hoy mismo: Lima → Cusco (desde 6,500 millas) o Lima → Madrid (desde 32,000 millas + tasas).</p>
+                <div class="acc-meta">Postulación a Cabina Premium: 2 tramos de cortesía disponibles este año.</div>
+              </div>
+            </div>
+
+            <div class="acc-item">
+              <button class="acc-trigger" type="button" aria-expanded="false">
+                <span>🛂 Requisitos oficiales para primer viaje internacional</span>
+                <span class="acc-icon">+</span>
+              </button>
+              <div class="acc-panel">
+                <p>Evita información contradictoria de redes sociales. Aquí ves solo requisitos verificados por migración según tu nacionalidad y destino.</p>
+                <div class="acc-meta">Incluye alerta temprana de vigencia de pasaporte (mínimo 6 meses).</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Privacidad transparente (Hallazgo: preocupación por uso de datos personales) -->
+          <div class="privacy-notice">
+            <span aria-hidden="true">🔒</span>
+            <div>
+              <strong>Privacidad y Control de Datos:</strong> Tus documentos se cifran de extremo a extremo y solo se usan para validar tu embarque.
+              <button type="button" class="link-btn" id="btnPrivacyInfo">Ver detalle de protección</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Columna Derecha: Módulo de IA Personalizada con Control Humano -->
+        <article class="card ai-surface">
+          <div class="card-header">
+            <div class="title-with-badge">
+              <h2>2. Planificador y Guía de Destino</h2>
+              <span class="ai-badge">✨ IA Personalizada</span>
+            </div>
+            <span class="hci-chip">Autonomía y Control</span>
+          </div>
+          <p class="card-desc">Selecciona tus intereses o escribe tu duda (ej. primer viaje internacional, uso de millas o restricciones) y revisa la propuesta editable.</p>
+
+          <div class="chip-group" role="group" aria-label="Preferencias de viaje">
+            <button type="button" class="pref-chip active" data-pref="Primer viaje internacional">🎓 Primer viaje internacional</button>
+            <button type="button" class="pref-chip" data-pref="Aprovechar mis millas">💎 Aprovechar mis millas</button>
+            <button type="button" class="pref-chip" data-pref="Escapada cultural y gastronómica">🏛️ Cultura y gastronomía</button>
+            <button type="button" class="pref-chip" data-pref="Equipaje y aduanas">🧳 Equipaje y aduanas</button>
+          </div>
+
+          <form id="aiPlannerForm" class="ai-form">
+            <label for="aiPromptInput" class="sr-only">Escribe tu consulta de viaje</label>
+            <input
+              type="text"
+              id="aiPromptInput"
+              placeholder="Ej: Viajo por primera vez a Madrid con 34,500 millas, ¿qué documentos necesito?"
+              value="Viajo por primera vez a Madrid con mis millas, ¿qué documentos y pasos necesito?"
+            />
+            <button type="submit" class="btn-primary" id="btnRunAi">
+              Generar guía con IA
+            </button>
+          </form>
+
+          <!-- Estado de carga simulado de IA -->
+          <div id="aiLoadingSeg1" class="ai-loading hidden" role="status" aria-live="polite">
+            <span class="spinner"></span>
+            <span>Analizando requisitos oficiales, clima y tu saldo de 34,500 millas...</span>
+          </div>
+
+          <!-- Resultado dinámico de IA con opción de revisión/edición (Human-in-the-loop) -->
+          <div id="aiResultSeg1" class="ai-result-box">
+            <div class="ai-result-header">
+              <span>✨ Sugerencia generada por IA • Verificada con fuentes oficiales LATAM</span>
+              <button type="button" class="btn-mini" id="btnEditAiPlan">✏️ Ajustar parámetros</button>
+            </div>
+            <div id="aiResultContent">
+              <h3>Ruta recomendada: Lima (LIM) → Madrid (MAD)</h3>
+              <ul class="clean-list">
+                <li><strong>Canje inteligente:</strong> Usa 32,000 millas para el boleto ida/vuelta y conserva 2,500 millas. Tu categoría Gold cubre 1 maleta de 23 kg gratis.</li>
+                <li><strong>Checklist Primer Viaje:</strong> Pasaporte vigente (+6 meses), reserva de alojamiento, seguro médico internacional y formulario sanitario (si aplica).</li>
+                <li><strong>En el aeropuerto:</strong> Llega 3 horas antes. Tu check-in digital ya está habilitado para evitar filas en counter.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PANTALLA 2: SEGMENTO 2 — PROFESIONALES Y FAMILIAS (GESTIÓN ACTIVA)
+         Hallazgos atendidos:
+         - Falta de tiempo (todo en una sola vista sin saltar entre secciones).
+         - Sorpresas en costos de equipaje/asientos (calculadora transparente).
+         - Doble clic en confirmación por falta de feedback (bloqueo + código).
+         - Retrasos sin información clara (tablero de comunicados en tiempo real).
+         - Dificultad para ver tareas urgentes vs pendientes.
+         ========================================================================= -->
+    <section id="screen-seg2" class="screen" aria-labelledby="title-seg2">
+      <!-- Tablero de Comunicados Urgentes (Hallazgo: retrasos y tareas pendientes) -->
+      <div class="alert-board" role="region" aria-label="Comunicados operativos y tareas urgentes">
+        <div class="alert-urgent">
+          <span class="status-dot pulse"></span>
+          <div>
+            <strong>ACCIÓN INMEDIATA:</strong> Tu vuelo <strong>LA 2418 (Lima → Santiago)</strong> presenta una demora de 35 min por tráfico aéreo. Nueva salida: <strong>15:20 hrs</strong> | Puerta: <strong>B14</strong>.
+          </div>
+          <button type="button" class="btn-warning-sm" id="btnDelayOptions">Ver alternativas sin costo</button>
+        </div>
+
+        <div class="tasks-strip">
+          <span class="task-badge urgent">⚠️ Urgente: Check-in cierra en 45 min</span>
+          <span class="task-badge pending">🕒 Pendiente: Confirmar equipaje familiar</span>
+          <span class="task-badge done">✅ Listo: Documentos validados</span>
+        </div>
+      </div>
+
+      <div class="grid-2col-asymmetric">
+        <!-- Centro: Detalle del vuelo + Servicios incluidos + Desglose transparente de costos -->
+        <div class="stack-col">
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <span class="pill-tag">Reserva #LTM-8942 • 3 Pasajeros (Familia / Ejecutivo)</span>
+                <h1 id="title-seg2">Vuelo Lima (LIM) → Santiago (SCL)</h1>
+              </div>
+              <button type="button" class="btn-secondary" id="btnMoreFlightInfo">
+                ℹ️ Más información de tarifa
+              </button>
+            </div>
+
+            <div class="flight-route-box">
+              <div class="route-point">
+                <span class="iata">LIM</span>
+                <span class="city">Lima • 15:20 (Act.)</span>
+              </div>
+              <div class="route-line">
+                <span>Directo • 3h 40m</span>
+                <div class="line-bar"></div>
+                <span class="fare-pill">Tarifa Standard</span>
+              </div>
+              <div class="route-point">
+                <span class="iata">SCL</span>
+                <span class="city">Santiago • 21:00</span>
+              </div>
+            </div>
+
+            <!-- Modal/Panel desplegable de Más Información (Revelación Progresiva) -->
+            <div id="moreInfoPanel" class="info-drawer hidden">
+              <h3>Detalle exacto incluido en tu Tarifa Standard (por pasajero)</h3>
+              <div class="included-grid">
+                <div>✅ <strong>Bolso personal:</strong> 1 pieza (45x35x20 cm) bajo el asiento.</div>
+                <div>✅ <strong>Equipaje de mano:</strong> 1 maleta de cabina hasta 10 kg.</div>
+                <div>🔄 <strong>Cambios de vuelo:</strong> Permitidos con diferencia tarifaria antes de salida.</div>
+                <div>❌ <strong>Maleta en bodega (23 kg):</strong> No incluida en tarifa base (agrégalo abajo sin sorpresas).</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Desglose transparente de costos adicionales en tiempo real -->
+          <article class="card">
+            <div class="card-header">
+              <h2>Personaliza Equipaje y Asientos (Sin cargos ocultos)</h2>
+              <span class="hci-chip">Transparencia Total</span>
+            </div>
+            <p class="card-desc">Selecciona exactamente lo que necesita tu grupo. El total final con impuestos incluidos se actualiza al instante.</p>
+
+            <div class="addon-list">
+              <label class="addon-row">
+                <div class="addon-info">
+                  <input type="checkbox" class="addon-check" data-name="Maleta bodega 23 kg (x2)" data-price="64" checked />
+                  <div>
+                    <strong>2 Maletas en bodega (23 kg c/u)</strong>
+                    <span>Ideal para viaje familiar • Tarifa web con 30% dto.</span>
+                  </div>
+                </div>
+                <span class="addon-price">+$64 USD</span>
+              </label>
+
+              <label class="addon-row">
+                <div class="addon-info">
+                  <input type="checkbox" class="addon-check" data-name="Asientos juntos fila 12 (x3)" data-price="36" />
+                  <div>
+                    <strong>Selección de 3 asientos juntos (Fila 12 A-B-C)</strong>
+                    <span>Garantiza que toda la familia viaje junta</span>
+                  </div>
+                </div>
+                <span class="addon-price">+$36 USD</span>
+              </label>
+
+              <label class="addon-row">
+                <div class="addon-info">
+                  <input type="checkbox" class="addon-check" data-name="Embarque prioritario grupo 1" data-price="18" />
+                  <div>
+                    <strong>Embarque Prioritario (Grupo 1)</strong>
+                    <span>Acceso rápido al avión y espacio garantizado en cabina</span>
+                  </div>
+                </div>
+                <span class="addon-price">+$18 USD</span>
+              </label>
+            </div>
+          </article>
+        </div>
+
+        <!-- Lateral Derecho: Resumen Financiero + Confirmación Anti-Doble Envío -->
+        <aside class="card sticky-summary" aria-label="Resumen de costos y confirmación">
+          <h2>Desglose Total Transparente</h2>
+          <div class="summary-lines">
+            <div class="sum-row">
+              <span>Tarifa base (3 pasajeros)</span>
+              <span>$420.00 USD</span>
+            </div>
+            <div class="sum-row">
+              <span>Tasas aeroportuarias e impuestos</span>
+              <span>$85.00 USD</span>
+            </div>
+            <div id="dynamicAddonsSummary"></div>
+            <div class="sum-total">
+              <span>Total Final a Pagar</span>
+              <strong id="totalAmountSeg2">$569.00 USD</strong>
+            </div>
+          </div>
+
+          <p class="trust-note">🛡️ Sin cargos ocultos al finalizar. Recibirás comprobante inmediato.</p>
+
+          <!-- Botón con protección contra doble clic y código de confirmación -->
+          <button type="button" class="btn-primary btn-block" id="btnConfirmSeg2">
+            Confirmar y Guardar Cambios
+          </button>
+
+          <div id="confirmFeedbackSeg2" class="confirm-box hidden" role="status" aria-live="polite"></div>
+        </aside>
+      </div>
+
+      <!-- Botón flotante y ventana de Asistente Virtual IA 24/7 -->
+      <button type="button" class="fab-ai" id="btnToggleChat" aria-expanded="false">
+        <span class="ai-dot">✨</span> Asistente IA 24/7
+      </button>
+
+      <div id="aiChatWindow" class="chat-widget hidden" role="dialog" aria-label="Asistente Virtual IA LATAM Conecta">
+        <div class="chat-header">
+          <div>
+            <strong>Asistente Virtual LATAM</strong>
+            <span class="ai-badge-sm">IA 24/7 • Respuesta Oficial</span>
+          </div>
+          <button type="button" class="chat-close" id="btnCloseChat" aria-label="Cerrar chat">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg bot">
+            Hola, soy tu asistente IA de LATAM Conecta. Puedo ayudarte con el <strong>retraso del vuelo LA 2418</strong>, <strong>equipaje permitido</strong> o <strong>documentación</strong>. ¿Qué deseas consultar?
+          </div>
+        </div>
+        <div class="chat-quick-btns">
+          <button type="button" class="quick-q" data-q="¿Qué opciones tengo por el retraso de mi vuelo?">⏱️ Opciones por retraso</button>
+          <button type="button" class="quick-q" data-q="¿Qué medidas tiene el equipaje de mano?">🧳 Medidas equipaje</button>
+          <button type="button" class="quick-q" data-q="¿Qué documentos pide Chile?">🛂 Documentos Chile</button>
+        </div>
+        <form id="chatForm" class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Escribe tu pregunta aquí..." required />
+          <button type="submit" class="btn-primary">Enviar</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PANTALLA 3: SEGMENTO 3 — ADULTOS MAYORES E INEXPERTOS TECNOLÓGICOS
+         Hallazgos atendidos:
+         - Dependencia de terceros para ver boletos o hacer check-in.
+         - Abandono ante pantallas recargadas o términos en inglés/técnicos.
+         - Conexiones inestables y dificultades visuales (alto contraste, letra grande,
+           1 columna centrada y máximo 3 acciones esenciales).
+         ========================================================================= -->
+    <section id="screen-seg3" class="screen" aria-labelledby="title-seg3">
+      <div class="inclusive-wrapper">
+        <div class="inclusive-header">
+          <span class="offline-pill">⚡ Modo Ligero Activo • Funciona con internet lento</span>
+          <h1 id="title-seg3">Bienvenido, Don Alberto</h1>
+          <p class="inclusive-lead">
+            Su vuelo a <strong>Cusco</strong> sale hoy a las <strong>4:30 de la tarde</strong>. Todo está listo. Elija una de las 3 opciones:
+          </p>
+        </div>
+
+        <!-- Máximo 3 opciones grandes y directas con lenguaje 100% cotidiano -->
+        <div class="big-actions-grid">
+          <!-- Acción 1: Acceso directo a Boleto y Documentos en 1 clic -->
+          <button type="button" class="mega-btn primary-mega" id="btnBigTicket">
+            <span class="mega-icon" aria-hidden="true">🎫</span>
+            <span class="mega-text">
+              <strong>1. Ver y Descargar mi Boleto</strong>
+              <span>Muestre este pase en el aeropuerto. Ya tiene su asiento 8A listo.</span>
+            </span>
+          </button>
+
+          <!-- Acción 2: Qué llevar y cómo llegar sin términos técnicos -->
+          <button type="button" class="mega-btn secondary-mega" id="btnBigGuide">
+            <span class="mega-icon" aria-hidden="true">🧳</span>
+            <span class="mega-text">
+              <strong>2. ¿Qué necesito llevar hoy?</strong>
+              <span>Revise en palabras simples sus documentos y maleta permitida.</span>
+            </span>
+          </button>
+
+          <!-- Acción 3: Ayuda humana / Asistencia en aeropuerto -->
+          <button type="button" class="mega-btn accent-mega" id="btnBigHelp">
+            <span class="mega-icon" aria-hidden="true">🤝</span>
+            <span class="mega-text">
+              <strong>3. Pedir Ayuda en el Aeropuerto</strong>
+              <span>Solicite acompañamiento gratuito o hable con un asesor por teléfono.</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Área de respuesta clara y grande para el adulto mayor -->
+        <div id="inclusiveOutput" class="inclusive-card" role="region" aria-live="polite">
+          <div class="ticket-preview">
+            <div class="ticket-top">
+              <span>TARJETA DE EMBARQUE LISTA</span>
+              <strong>Vuelo LA 2045</strong>
+            </div>
+            <div class="ticket-body">
+              <p><strong>Pasajero:</strong> Alberto Mendoza</p>
+              <p><strong>Destino:</strong> Lima → Cusco (Hoy, 4:30 PM)</p>
+              <p><strong>Puerta de embarque:</strong> Puerta A4 • <strong>Asiento:</strong> 8A (Pasillo)</p>
+            </div>
+            <button type="button" class="btn-download-big" id="btnDownloadSim">
+              ⬇️ Guardar Boleto en mi Celular (1 Clic)
+            </button>
+            <div id="downloadConfirmSeg3" class="big-confirm hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal de Sustentación Académica HCI / Hallazgos de Investigación -->
+  <div id="hciModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">Matriz de Hallazgos IHC — LATAM Conecta</h2>
+        <button type="button" class="chat-close" id="btnCloseModal" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <div class="modal-body">
+        <p>Esta solución traduce los 14 hallazgos de investigación con usuarios en decisiones de arquitectura de información, diseño inclusivo y automatización confiable:</p>
+        <ul class="clean-list">
+          <li><strong>Segmentación por contexto de uso:</strong> Evita la sobrecarga cognitiva presentando solo las herramientas necesarias según el perfil (exploración con IA, gestión ejecutiva/familiar o accesibilidad asistida).</li>
+          <li><strong>Prevención de errores y autonomía:</strong> Bloqueo explícito contra doble envío con código de confirmación único, desglose transparente de tarifas y edición humana sobre sugerencias de IA.</li>
+          <li><strong>Diseño Inclusivo (WCAG AAA en Perfil 3):</strong> Tipografía escalada, alto contraste, bajo consumo de datos y vocabulario cotidiano sin anglicismos innecesarios.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
